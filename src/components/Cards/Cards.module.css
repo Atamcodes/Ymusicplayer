@@ -1,0 +1,328 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  min-width: 170px;
+  max-width: 200px;
+}
+
+.card:hover {
+  background: var(--bg-hover);
+}
+
+.artworkWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.artwork {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.card:hover .artwork {
+  transform: scale(1.04);
+}
+
+.artworkPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.playOverlay {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all var(--duration-normal) var(--ease-spring);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+}
+
+.card:hover .playOverlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.playOverlay:hover {
+  transform: scale(1.08) !important;
+}
+
+.meta {
+  padding: 0 var(--space-1);
+}
+
+.title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Track list row variant */
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  position: relative;
+}
+
+.trackRow:hover {
+  background: var(--bg-hover);
+}
+
+.trackRowActive {
+  background: var(--bg-active);
+}
+
+.trackNumber {
+  width: 24px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.trackRow:hover .trackNumber {
+  opacity: 0;
+}
+
+.trackPlayIcon {
+  position: absolute;
+  left: var(--space-4);
+  color: var(--text-primary);
+  opacity: 0;
+}
+
+.trackRow:hover .trackPlayIcon {
+  opacity: 1;
+}
+
+.trackArt {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.trackArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trackMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.trackTitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackTitlePlaying {
+  color: var(--accent-primary);
+}
+
+.trackArtist {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackDuration {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.trackActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.trackRow:hover .trackActions {
+  opacity: 1;
+}
+
+.trackActionBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast) ease;
+}
+
+.trackActionBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-active);
+}
+
+.likedBtn {
+  color: var(--accent-primary);
+  opacity: 1 !important;
+}
+
+.explicit {
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--text-tertiary);
+  color: var(--bg-primary);
+  padding: 1px 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Artist card variant */
+.artistCard {
+  composes: card;
+}
+
+.artistArtwork {
+  border-radius: var(--radius-full);
+}
+
+/* Genre card */
+.genreCard {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  align-items: flex-end;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.genreCard:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-lg);
+}
+
+.genreEmoji {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+.genreName {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: white;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+/* Recently played card */
+.recentCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--duration-normal) ease;
+  height: 64px;
+}
+
+.recentCard:hover {
+  background: var(--bg-active);
+}
+
+.recentArt {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+.recentArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recentName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: var(--space-3);
+}
+
+/* Horizontal row of cards */
+.cardRow {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x mandatory;
+}
+
+.cardRow::-webkit-scrollbar {
+  display: none;
+}
+
+.cardRow > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
